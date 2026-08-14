@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://al-rased-e8ae2.web.app/sitemap.xml

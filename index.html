@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-RASED | الراصد - African & Mediterranean Earthquake Tracker</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- SEO & Performance Tags -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <link rel="alternate" hreflang="ar" href="https://al-rased-e8ae2.web.app/">
+    <link rel="alternate" hreflang="en" href="https://al-rased-e8ae2.web.app/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://al-rased-e8ae2.web.app/">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="wJGX6yEF6SbN10KFj3K45Oz0bXBcZkoQeZAeTXf9SmE" />
+
+    <meta name="description"
+        content="AL-RASED: Real-time earthquake monitoring for Africa and the Mediterranean. Advanced early warning system, seismic impact zones, and live data visualization.">
+    <meta name="keywords"
+        content="زلزال الان, هزه ارضيه, مرصد الزلازل, أخبار الزلازل, رصد الزلازل مباشر, خريطة الزلازل, زلزال مصر, زلزال تركيا, زلزال المغرب, قوة الزلزال, earthquake tracker, live earthquake map, seismic activity, earthquake alerts, USGS live feed, Africa seismic monitoring, Mediterranean earthquake news">
+    <meta name="author" content="WebHend">
+    <link rel="canonical" href="https://al-rased-e8ae2.web.app/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://al-rased-e8ae2.web.app/">
+    <meta property="og:title" content="AL-RASED | الراصد - Live Seismic Tracker">
+    <meta property="og:description"
+        content="African & Mediterranean real-time earthquake monitoring with advanced impact visualization.">
+    <meta property="og:image" content="assets/favicon.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://al-rased-e8ae2.web.app/">
+    <meta property="twitter:title" content="AL-RASED | الراصد - Live Seismic Tracker">
+    <meta property="twitter:description"
+        content="African & Mediterranean real-time earthquake monitoring with advanced impact visualization.">
+    <meta property="twitter:image" content="assets/favicon.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "الراصد | AL-RASED - Earthquake Tracker",
+      "alternateName": "Africa & Mediterranean Seismic Monitor",
+      "url": "https://al-rased-e8ae2.web.app/",
+      "description": "منصة حية لرصد الزلازل في منطقة أفريقيا والبحر الأبيض المتوسط باستخدام بيانات USGS في الوقت الفعلي.",
+      "applicationCategory": "Public Safety",
+      "operatingSystem": "All",
+      "author": {
+        "@type": "Organization",
+        "name": "WebHend",
+        "url": "https://webhend-system.web.app/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dark-mode">
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <h1 class="logo-text" data-i18n="logo">AL-RASED | الراصد</h1>
+                <span class="logo-tagline" data-i18n="logo-tagline">لرصد الزلازل في الوقت الفعلي</span>
+            </div>
+            <div class="status-bar">
+                <div class="pulse-icon"></div>
+                <span id="early-warning-status" data-i18n="status-active">MONITORING</span>
+            </div>
+            <button id="lang-btn" class="lang-toggle">EN</button>
+        </header>
+
+        <main class="main-grid">
+            <aside class="side-panel">
+                <h2 class="panel-title" data-i18n="panel-title">نشاط أفريقيا والمتوسط</h2>
+                <div id="quake-list" class="quake-list">
+                    <div class="quake-card loader">
+                        <p class="loc" data-i18n="loading">Loading live data...</p>
+                    </div>
+                </div>
+            </aside>
+
+            <section id="map-container">
+                <div id="map"></div>
+                <canvas id="three-bg"></canvas>
+            </section>
+        </main>
+
+        <!-- Vision Section -->
+        <section class="landing-section">
+            <div class="section-content">
+                <h2 class="section-title" data-i18n="sec-vision-title">الرؤية الاستراتيجية</h2>
+                <div class="section-grid">
+                    <div class="vision-card">
+                        <h3 data-i18n="v1-title">الرصد الوقائي</h3>
+                        <p data-i18n="v1-desc">تطوير أنظمة رصد ذكية تعتمد على معالجة البيانات اللحظية لدعم اتخاذ القرار
+                            وتأمين المنشآت الحيوية.</p>
+                    </div>
+                    <div class="vision-card">
+                        <h3 data-i18n="v2-title">الإنذار المبكر</h3>
+                        <p data-i18n="v2-desc">سرعة نقل المعلومة لتحقيق أقصى درجات السلامة العامة والحد من المخاطر قبل
+                            وقوعها.</p>
+                    </div>
+                    <div class="vision-card">
+                        <h3 data-i18n="v3-title">التحليل الهندسي</h3>
+                        <p data-i18n="v3-desc">تمثيل بياني متقدم لمناطق التأثير لدراسة سلوك الطاقة الزلزالية وتفاعلها مع
+                            المحيط الجغرافي.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section class="landing-section">
+            <div class="section-content">
+                <h2 class="section-title" data-i18n="sec-tech-title">التكنولوجيا المستخدمة</h2>
+                <div class="section-grid">
+                    <div class="vision-card">
+                        <h3>USGS API</h3>
+                        <p data-i18n="tech-usgs">مصدر البيانات العالمي المعتمد لرصد النشاط الزلزالي في الوقت الفعلي.</p>
+                    </div>
+                    <div class="vision-card">
+                        <h3>LEAFLET</h3>
+                        <p data-i18n="tech-leaflet">خرائط تفاعلية متقدمة توفر تجربة مستخدم سلسلة ودقيقة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Content Section -->
+        <section class="landing-section"
+            style="padding: 60px 10%; border-top: 1px solid var(--glass-border); background: #050505;">
+            <div class="section-content">
+                <h2 style="font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--metallic);" data-i18n="seo-faq-title">
+                    الأسئلة الشائعة حول زلازل البحر المتوسط</h2>
+                <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-silver); opacity: 0.7;">
+                    <p data-i18n="seo-p1">يعد رصد الزلازل في الوقت الفعلي أمراً حيوياً لسلامة سكان منطقة البحر الأبيض
+                        المتوسط وأفريقيا. يوفر "الراصد" بيانات دقيقة مستقاة من USGS لضمان حصول الجميع على إنذار مبكر
+                        دقيق.</p>
+                    <p style="margin-top: 1rem;" data-i18n="seo-p2">تاريخ النشاط الزلزالي في شمال أفريقيا والمنطقة
+                        العربية يتطلب وجود أدوات تحليل هندسي متقدمة مثل مناطق التأثير التي نوفرها لدراسة سلوك الطاقة
+                        الزلزالية وتفاعل القشرة الأرضية.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p class="source-text" data-i18n="footer-source">Data Integrity: USGS Earthquake Hazards Program</p>
+                <p class="source-text" data-i18n="footer-leaflet">Mapping: Leaflet | Map tiles by Carto, under CC BY
+                    3.0. Data by OpenStreetMap, under ODbL.</p>
+                <p class="source-text disclaimer-text" data-i18n="footer-disclaimer"
+                    style="max-width: 800px; margin: 10px auto; opacity: 0.6; font-size: 0.75rem;">إخلاء مسؤولية: هذا
+                    الموقع يعتمد على بيانات آلية لأغراض إعلامية وتثقيفية فقط. لا يجب الاعتماد عليه كبديل للإنذارات
+                    الرسمية الصادرة عن الجهات الحكومية المختصة. المطورون غير مسؤولين عن أي أضرار أو قرارات تُتخذ بناءً
+                    على هذه البيانات.</p>
+                <p class="rights-text" data-i18n="footer-rights">All Rights Reserved © 2026 Al-Rased</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/alrased_geology" target="_blank" class="social-link"
+                        title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/alrased_geology" target="_blank" class="social-link" title="X (Twitter)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="dev-info">
+                    <span data-i18n="footer-dev">Developed by</span>
+                    <a href="https://webhend-system.web.app/" target="_blank" class="dev-link">WebHend</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
